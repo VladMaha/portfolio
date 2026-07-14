@@ -2,9 +2,18 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Vladyslav — Frontend Developer</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Valeria Maha — Frontend Web Developer creating modern, responsive and user-friendly websites."
+    >
+
+    <title>Valeria Maha — Frontend Developer</title>
 
     <style>
         :root {
@@ -13,6 +22,8 @@
             --ink: #181818;
             --gray: #6d6d6d;
             --light-gray: #e8e8e8;
+            --soft-gray: #f4f4f4;
+
             --gradient: linear-gradient(
                 120deg,
                 #86d9a0 0%,
@@ -33,14 +44,29 @@
         }
 
         body {
-            font-family: Inter, Arial, Helvetica, sans-serif;
+            font-family:
+                Inter,
+                Arial,
+                Helvetica,
+                sans-serif;
+
             background: var(--white);
             color: var(--black);
             overflow-x: hidden;
         }
 
+        body.menu-open {
+            overflow: hidden;
+        }
+
         a {
             color: inherit;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
         }
 
         .container {
@@ -48,15 +74,20 @@
             margin: 0 auto;
         }
 
-        /* NAVIGATION */
+        /* =========================
+           NAVIGATION
+        ========================= */
 
         .navbar {
             position: fixed;
             top: 0;
             left: 0;
+
             width: 100%;
             z-index: 1000;
+
             padding: 22px 0;
+
             color: var(--white);
             mix-blend-mode: difference;
         }
@@ -64,6 +95,7 @@
         .nav-inner {
             display: grid;
             grid-template-columns: 1fr auto 1fr;
+
             align-items: start;
             gap: 20px;
         }
@@ -75,13 +107,15 @@
         }
 
         .nav-center {
-            font-size: 12px;
             display: flex;
             gap: 14px;
+
+            font-size: 12px;
         }
 
         .nav-links {
             justify-self: end;
+
             display: flex;
             flex-direction: column;
             align-items: flex-end;
@@ -92,40 +126,79 @@
             font-size: 12px;
             text-decoration: none;
             text-transform: uppercase;
-            transition: opacity 0.4s ease;
+
+            transition:
+                opacity 0.4s ease,
+                transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
         }
 
         .nav-links a:hover {
             opacity: 0.45;
+            transform: translateX(-4px);
         }
 
-        /* HERO */
+        .menu-button {
+            display: none;
+
+            border: 0;
+            background: transparent;
+            color: inherit;
+
+            font-size: 12px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
 
         .hero {
-            min-height: 100vh;
             position: relative;
+
+            min-height: 100vh;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             overflow: hidden;
             color: var(--white);
+
             background:
-                radial-gradient(circle at 20% 30%, rgba(160, 224, 171, 0.95), transparent 35%),
-                radial-gradient(circle at 72% 38%, rgba(255, 172, 46, 0.95), transparent 42%),
-                radial-gradient(circle at 78% 82%, rgba(165, 45, 37, 0.95), transparent 40%),
+                radial-gradient(
+                    circle at 20% 30%,
+                    rgba(160, 224, 171, 0.95),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 72% 38%,
+                    rgba(255, 172, 46, 0.95),
+                    transparent 42%
+                ),
+                radial-gradient(
+                    circle at 78% 82%,
+                    rgba(165, 45, 37, 0.95),
+                    transparent 40%
+                ),
                 #111111;
         }
 
         .hero::before,
         .hero::after {
             content: "";
+
             position: absolute;
+
             width: 650px;
             height: 650px;
+
             border-radius: 50%;
             filter: blur(80px);
-            opacity: 0.7;
-            animation: liquidMove 12s ease-in-out infinite alternate;
+            opacity: 0.72;
+
+            animation:
+                liquidMove 12s ease-in-out infinite alternate;
         }
 
         .hero::before {
@@ -143,30 +216,36 @@
 
         @keyframes liquidMove {
             from {
-                transform: translate3d(-30px, -20px, 0) scale(1);
+                transform:
+                    translate3d(-30px, -20px, 0)
+                    scale(1);
             }
 
             to {
-                transform: translate3d(60px, 45px, 0) scale(1.15);
+                transform:
+                    translate3d(60px, 45px, 0)
+                    scale(1.15);
             }
         }
 
         .hero-content {
             position: relative;
             z-index: 2;
+
             width: 100%;
             text-align: center;
         }
 
         .hero-label {
             margin-bottom: 30px;
+
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.08em;
         }
 
         .hero-title {
-            font-size: clamp(76px, 17vw, 220px);
+            font-size: clamp(74px, 16vw, 215px);
             font-weight: 400;
             line-height: 0.77;
             letter-spacing: -0.075em;
@@ -180,6 +259,7 @@
             position: absolute;
             left: 0;
             bottom: 32px;
+
             width: 100%;
             z-index: 2;
         }
@@ -192,25 +272,38 @@
         }
 
         .hero-description {
-            max-width: 390px;
+            max-width: 410px;
+
             font-size: 16px;
             line-height: 1.45;
             text-align: left;
         }
 
+        /* =========================
+           BUTTONS
+        ========================= */
+
         .pill-button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
+
             min-height: 48px;
             padding: 0 32px;
+
             border: 1px solid currentColor;
             border-radius: 75px;
+
             text-decoration: none;
             font-size: 16px;
+
+            cursor: pointer;
+
             transition:
                 transform 1s cubic-bezier(0.19, 1, 0.22, 1),
-                letter-spacing 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+                letter-spacing 0.8s cubic-bezier(0.19, 1, 0.22, 1),
+                background-color 0.5s ease,
+                color 0.5s ease;
         }
 
         .pill-button:hover {
@@ -220,14 +313,27 @@
 
         .pill-light {
             color: var(--white);
-            border-color: rgba(255, 255, 255, 0.5);
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+
+        .pill-light:hover {
+            color: var(--black);
+            background: var(--white);
         }
 
         .pill-dark {
             color: var(--black);
+            background: transparent;
         }
 
-        /* INTRO */
+        .pill-dark:hover {
+            color: var(--white);
+            background: var(--black);
+        }
+
+        /* =========================
+           INTRO
+        ========================= */
 
         .intro {
             padding: 150px 0;
@@ -235,13 +341,16 @@
 
         .section-label {
             margin-bottom: 55px;
+
             font-size: 12px;
             text-transform: uppercase;
+            letter-spacing: 0.04em;
         }
 
         .intro-text {
             max-width: 1000px;
-            font-size: clamp(48px, 7vw, 82px);
+
+            font-size: clamp(45px, 7vw, 82px);
             font-weight: 300;
             line-height: 1.05;
             letter-spacing: -0.045em;
@@ -251,18 +360,21 @@
             color: #a3a3a3;
         }
 
-        /* PROJECTS */
+        /* =========================
+           PROJECTS
+        ========================= */
 
         .projects {
             padding: 80px 0 150px;
         }
 
         .projects-heading {
+            margin-bottom: 90px;
+
             font-size: clamp(70px, 11vw, 145px);
             font-weight: 400;
             line-height: 0.78;
             letter-spacing: -0.07em;
-            margin-bottom: 90px;
         }
 
         .project {
@@ -271,8 +383,10 @@
 
         .project-preview {
             position: relative;
+
             min-height: 610px;
             overflow: hidden;
+
             background: #111111;
             color: var(--white);
         }
@@ -281,60 +395,122 @@
             display: flex;
             align-items: center;
             justify-content: center;
+
             background:
-                radial-gradient(circle at 30% 30%, #3b3b3b, transparent 40%),
-                radial-gradient(circle at 75% 75%, #7c2c1c, transparent 45%),
+                radial-gradient(
+                    circle at 30% 30%,
+                    #3b3b3b,
+                    transparent 40%
+                ),
+                radial-gradient(
+                    circle at 75% 75%,
+                    #7c2c1c,
+                    transparent 45%
+                ),
                 #111111;
         }
 
+        .fitzone-preview::before {
+            content: "FITNESS / 2026";
+
+            position: absolute;
+            top: 25px;
+            left: 25px;
+
+            font-size: 11px;
+            letter-spacing: 0.08em;
+        }
+
+        .fitzone-preview::after {
+            content: "RESPONSIVE WEBSITE";
+
+            position: absolute;
+            right: 25px;
+            bottom: 25px;
+
+            font-size: 11px;
+            letter-spacing: 0.08em;
+        }
+
         .fitzone-word {
-            font-size: clamp(90px, 17vw, 220px);
-            font-family: Impact, "Arial Narrow Bold", sans-serif;
+            font-family:
+                Impact,
+                Haettenschweiler,
+                "Arial Narrow Bold",
+                sans-serif;
+
+            font-size: clamp(85px, 17vw, 215px);
             text-transform: uppercase;
             letter-spacing: -0.06em;
-            background: linear-gradient(#111, #777, #efefef);
+
+            background:
+                linear-gradient(
+                    #111111,
+                    #777777,
+                    #efefef
+                );
+
             background-clip: text;
             -webkit-background-clip: text;
+
             color: transparent;
         }
 
-        .coming-preview {
+        .business-preview {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #eeeeee;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f5f1ea,
+                    #d8d0c1
+                );
+
             color: var(--black);
         }
 
-        .coming-preview span {
-            font-size: clamp(65px, 13vw, 165px);
+        .business-preview span {
+            max-width: 850px;
+
+            padding: 30px;
+
+            font-size: clamp(62px, 11vw, 145px);
             font-weight: 300;
+            line-height: 0.82;
             letter-spacing: -0.07em;
         }
 
         .project-info {
             display: grid;
             grid-template-columns: 1fr auto;
+
             align-items: start;
             gap: 30px;
+
             padding-top: 20px;
         }
 
         .project-title {
+            margin-bottom: 8px;
+
             font-size: 22px;
             font-weight: 400;
-            margin-bottom: 8px;
         }
 
         .project-description {
-            max-width: 610px;
+            max-width: 620px;
+
             color: var(--gray);
+
             font-size: 16px;
             line-height: 1.45;
         }
 
         .project-meta {
             text-align: right;
+
             font-size: 12px;
             line-height: 1.5;
             text-transform: uppercase;
@@ -343,39 +519,107 @@
         .project-actions {
             display: flex;
             gap: 10px;
-            margin-top: 25px;
             flex-wrap: wrap;
+
+            margin-top: 25px;
         }
 
-        /* SKILLS */
+        /* =========================
+           SERVICES
+        ========================= */
+
+        .services {
+            padding: 140px 0;
+            background: var(--soft-gray);
+        }
+
+        .services-heading {
+            max-width: 900px;
+            margin-bottom: 80px;
+
+            font-size: clamp(55px, 9vw, 105px);
+            font-weight: 300;
+            line-height: 0.94;
+            letter-spacing: -0.06em;
+        }
+
+        .services-list {
+            border-top: 1px solid var(--black);
+        }
+
+        .service-row {
+            display: grid;
+            grid-template-columns: 80px 1fr auto;
+
+            align-items: center;
+            gap: 25px;
+
+            padding: 27px 0;
+
+            border-bottom: 1px solid var(--black);
+
+            transition:
+                padding 1s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .service-row:hover {
+            padding-left: 18px;
+        }
+
+        .service-number,
+        .service-type {
+            color: var(--gray);
+
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .service-name {
+            font-size: clamp(31px, 5vw, 60px);
+            font-weight: 300;
+            letter-spacing: -0.04em;
+        }
+
+        /* =========================
+           SKILLS
+        ========================= */
 
         .skills {
             padding: 130px 0;
+
             background: var(--black);
             color: var(--white);
         }
 
         .skills-heading {
             max-width: 900px;
+            margin-bottom: 90px;
+
             font-size: clamp(58px, 9vw, 105px);
             font-weight: 300;
             line-height: 0.94;
             letter-spacing: -0.06em;
-            margin-bottom: 90px;
         }
 
         .skills-list {
-            border-top: 1px solid rgba(255, 255, 255, 0.35);
+            border-top:
+                1px solid rgba(255, 255, 255, 0.35);
         }
 
         .skill-row {
             display: grid;
             grid-template-columns: 90px 1fr auto;
-            gap: 25px;
+
             align-items: center;
+            gap: 25px;
+
             padding: 25px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-            transition: padding 1s cubic-bezier(0.19, 1, 0.22, 1);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.35);
+
+            transition:
+                padding 1s cubic-bezier(0.19, 1, 0.22, 1);
         }
 
         .skill-row:hover {
@@ -385,6 +629,7 @@
         .skill-number,
         .skill-level {
             color: #9a9a9a;
+
             font-size: 12px;
             text-transform: uppercase;
         }
@@ -395,7 +640,9 @@
             letter-spacing: -0.04em;
         }
 
-        /* ABOUT */
+        /* =========================
+           ABOUT
+        ========================= */
 
         .about {
             padding: 150px 0;
@@ -404,19 +651,22 @@
         .about-grid {
             display: grid;
             grid-template-columns: 1.3fr 1fr;
+
             gap: 100px;
         }
 
         .about-heading {
             font-size: clamp(62px, 9vw, 110px);
+            font-weight: 400;
             line-height: 0.85;
             letter-spacing: -0.065em;
-            font-weight: 400;
         }
 
         .about-copy {
             align-self: end;
+
             color: var(--ink);
+
             font-size: 19px;
             line-height: 1.55;
         }
@@ -425,40 +675,51 @@
             margin-top: 25px;
         }
 
-        /* CONTACT */
+        /* =========================
+           CONTACT
+        ========================= */
 
         .contact {
             min-height: 90vh;
+
             display: flex;
             align-items: center;
+
+            padding: 120px 0;
+
             background: var(--black);
             color: var(--white);
-            padding: 120px 0;
         }
 
         .contact-heading {
-            font-size: clamp(72px, 14vw, 180px);
+            margin-bottom: 70px;
+
+            font-size: clamp(70px, 14vw, 175px);
+            font-weight: 400;
             line-height: 0.77;
             letter-spacing: -0.075em;
-            font-weight: 400;
-            margin-bottom: 70px;
         }
 
         .contact-bottom {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
+
             gap: 40px;
         }
 
         .contact-copy {
-            max-width: 450px;
+            max-width: 470px;
+
             color: #bcbcbc;
+
             font-size: 18px;
             line-height: 1.45;
         }
 
-        /* FOOTER */
+        /* =========================
+           FOOTER
+        ========================= */
 
         footer {
             padding: 35px 0;
@@ -467,8 +728,11 @@
         .footer-inner {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
+
             gap: 30px;
+
             color: var(--gray);
+
             font-size: 11px;
             line-height: 1.5;
         }
@@ -477,14 +741,20 @@
             text-align: right;
         }
 
-        /* REVEAL */
+        /* =========================
+           ANIMATIONS
+        ========================= */
 
         .reveal {
             opacity: 0;
+
             transform: translateY(60px);
+
             transition:
-                opacity 1.15s cubic-bezier(0.19, 1, 0.22, 1),
-                transform 1.15s cubic-bezier(0.19, 1, 0.22, 1);
+                opacity 1.15s
+                    cubic-bezier(0.19, 1, 0.22, 1),
+                transform 1.15s
+                    cubic-bezier(0.19, 1, 0.22, 1);
         }
 
         .reveal.visible {
@@ -492,15 +762,48 @@
             transform: translateY(0);
         }
 
-        /* MOBILE */
+        /* =========================
+           MOBILE
+        ========================= */
 
         @media (max-width: 780px) {
             .nav-inner {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: 1fr auto;
             }
 
             .nav-center {
                 display: none;
+            }
+
+            .nav-links {
+                display: none;
+
+                position: fixed;
+                inset: 0;
+
+                justify-content: center;
+                align-items: center;
+
+                gap: 18px;
+
+                background: var(--black);
+                color: var(--white);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 34px;
+            }
+
+            .menu-button {
+                display: block;
+                justify-self: end;
+
+                position: relative;
+                z-index: 1001;
             }
 
             .hero-bottom-inner,
@@ -510,7 +813,7 @@
             }
 
             .hero-title {
-                font-size: 23vw;
+                font-size: 22vw;
             }
 
             .project-preview {
@@ -530,10 +833,12 @@
                 gap: 50px;
             }
 
+            .service-row,
             .skill-row {
                 grid-template-columns: 45px 1fr;
             }
 
+            .service-type,
             .skill-level {
                 grid-column: 2;
             }
@@ -552,10 +857,6 @@
                 width: calc(100% - 24px);
             }
 
-            .nav-links a {
-                font-size: 10px;
-            }
-
             .hero-description {
                 font-size: 14px;
             }
@@ -572,17 +873,24 @@
             .project-preview {
                 min-height: 310px;
             }
+
+            .pill-button {
+                padding: 0 23px;
+                font-size: 14px;
+            }
         }
     </style>
 </head>
 
 <body>
 
+    <!-- NAVIGATION -->
+
     <nav class="navbar">
         <div class="container nav-inner">
 
             <a href="#home" class="logo">
-                Vladyslav Maha
+                Valeria Maha
             </a>
 
             <div class="nav-center">
@@ -590,15 +898,27 @@
                 <span>UA</span>
             </div>
 
-            <div class="nav-links">
+            <button
+                class="menu-button"
+                id="menuButton"
+                type="button"
+                aria-label="Open menu"
+            >
+                Menu
+            </button>
+
+            <div class="nav-links" id="navLinks">
                 <a href="#projects">Work</a>
-                <a href="#about">About</a>
+                <a href="#services">Services</a>
                 <a href="#skills">Skills</a>
+                <a href="#about">About</a>
                 <a href="#contact">Contact</a>
             </div>
 
         </div>
     </nav>
+
+    <!-- HERO -->
 
     <header class="hero" id="home">
 
@@ -619,11 +939,15 @@
             <div class="container hero-bottom-inner">
 
                 <p class="hero-description">
-                    I create modern, responsive websites for businesses,
-                    brands and people who want a strong online presence.
+                    I'm Valeria Maha. I create modern, responsive
+                    websites for businesses, brands and people who
+                    want a strong and professional online presence.
                 </p>
 
-                <a href="#projects" class="pill-button pill-light">
+                <a
+                    href="#projects"
+                    class="pill-button pill-light"
+                >
                     View my work
                 </a>
 
@@ -634,6 +958,8 @@
 
     <main>
 
+        <!-- INTRO -->
+
         <section class="intro">
             <div class="container reveal">
 
@@ -642,13 +968,18 @@
                 </p>
 
                 <h2 class="intro-text">
-                    I design and build
-                    <span class="muted">clean digital experiences</span>
-                    that look modern and work on every device.
+                    I design and develop
+                    <span class="muted">
+                        clean digital experiences
+                    </span>
+                    that look modern, feel intuitive and work
+                    smoothly on every device.
                 </h2>
 
             </div>
         </section>
+
+        <!-- PROJECTS -->
 
         <section class="projects" id="projects">
             <div class="container">
@@ -661,35 +992,41 @@
                     Featured<br>Projects
                 </h2>
 
+                <!-- FITZONE -->
+
                 <article class="project reveal">
 
                     <div class="project-preview fitzone-preview">
-                        <span class="fitzone-word">FitZone</span>
+                        <span class="fitzone-word">
+                            FitZone
+                        </span>
                     </div>
 
                     <div class="project-info">
 
                         <div>
-                            <h3 class="project-title">FitZone Gym</h3>
+                            <h3 class="project-title">
+                                FitZone Gym
+                            </h3>
 
                             <p class="project-description">
-                                A responsive fitness website with training
-                                programs, membership plans, weekly schedule,
-                                animations and Telegram contact.
+                                A responsive fitness website with
+                                training programs, membership plans,
+                                a weekly schedule, smooth animations
+                                and a direct contact section.
                             </p>
 
                             <div class="project-actions">
-                                <a href="https://vladmaha.github.io/fitzone-gym/"
-                                   target="_blank"
-                                   class="pill-button pill-dark">
+
+                                <a
+                                    href="https://vladmaha.github.io/fitzone-gym/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="pill-button pill-dark"
+                                >
                                     Live Demo
                                 </a>
 
-                                <a href="https://github.com/vladmaha/fitzone-gym"
-                                   target="_blank"
-                                   class="pill-button pill-dark">
-                                    GitHub
-                                </a>
                             </div>
                         </div>
 
@@ -702,20 +1039,27 @@
                     </div>
                 </article>
 
+                <!-- NEXT PROJECT -->
+
                 <article class="project reveal">
 
-                    <div class="project-preview coming-preview">
-                        <span>Next Project</span>
+                    <div class="project-preview business-preview">
+                        <span>
+                            Business<br>Landing Page
+                        </span>
                     </div>
 
                     <div class="project-info">
 
                         <div>
-                            <h3 class="project-title">Business Landing Page</h3>
+                            <h3 class="project-title">
+                                Modern Business Website
+                            </h3>
 
                             <p class="project-description">
-                                A future responsive landing page for a modern
-                                local business or service.
+                                A clean and responsive landing-page
+                                concept designed for a modern company,
+                                local service or personal brand.
                             </p>
 
                             <div class="project-actions">
@@ -727,6 +1071,7 @@
 
                         <div class="project-meta">
                             <p>Landing Page</p>
+                            <p>UI / Development</p>
                             <p>Coming Soon</p>
                         </div>
 
@@ -736,6 +1081,67 @@
             </div>
         </section>
 
+        <!-- SERVICES -->
+
+        <section class="services" id="services">
+            <div class="container reveal">
+
+                <p class="section-label">
+                    What I can create
+                </p>
+
+                <h2 class="services-heading">
+                    Websites designed around your idea and goals.
+                </h2>
+
+                <div class="services-list">
+
+                    <div class="service-row">
+                        <span class="service-number">01</span>
+                        <span class="service-name">
+                            Landing Pages
+                        </span>
+                        <span class="service-type">
+                            Business
+                        </span>
+                    </div>
+
+                    <div class="service-row">
+                        <span class="service-number">02</span>
+                        <span class="service-name">
+                            Portfolio Websites
+                        </span>
+                        <span class="service-type">
+                            Personal
+                        </span>
+                    </div>
+
+                    <div class="service-row">
+                        <span class="service-number">03</span>
+                        <span class="service-name">
+                            Responsive Design
+                        </span>
+                        <span class="service-type">
+                            Mobile
+                        </span>
+                    </div>
+
+                    <div class="service-row">
+                        <span class="service-number">04</span>
+                        <span class="service-name">
+                            Website Redesign
+                        </span>
+                        <span class="service-type">
+                            Modernization
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+
         <section class="skills" id="skills">
             <div class="container reveal">
 
@@ -744,7 +1150,7 @@
                 </p>
 
                 <h2 class="skills-heading">
-                    Tools I use to bring ideas to life.
+                    Tools I use to turn ideas into websites.
                 </h2>
 
                 <div class="skills-list">
@@ -752,69 +1158,98 @@
                     <div class="skill-row">
                         <span class="skill-number">01</span>
                         <span class="skill-name">HTML</span>
-                        <span class="skill-level">Structure</span>
+                        <span class="skill-level">
+                            Structure
+                        </span>
                     </div>
 
                     <div class="skill-row">
                         <span class="skill-number">02</span>
                         <span class="skill-name">CSS</span>
-                        <span class="skill-level">Design</span>
+                        <span class="skill-level">
+                            Design
+                        </span>
                     </div>
 
                     <div class="skill-row">
                         <span class="skill-number">03</span>
-                        <span class="skill-name">JavaScript</span>
-                        <span class="skill-level">Interaction</span>
+                        <span class="skill-name">
+                            JavaScript
+                        </span>
+                        <span class="skill-level">
+                            Interaction
+                        </span>
                     </div>
 
                     <div class="skill-row">
                         <span class="skill-number">04</span>
-                        <span class="skill-name">Responsive Design</span>
-                        <span class="skill-level">Mobile</span>
+                        <span class="skill-name">
+                            Responsive Design
+                        </span>
+                        <span class="skill-level">
+                            Mobile
+                        </span>
                     </div>
 
                     <div class="skill-row">
                         <span class="skill-number">05</span>
                         <span class="skill-name">GitHub</span>
-                        <span class="skill-level">Publishing</span>
+                        <span class="skill-level">
+                            Publishing
+                        </span>
                     </div>
 
                     <div class="skill-row">
                         <span class="skill-number">06</span>
-                        <span class="skill-name">AI Tools</span>
-                        <span class="skill-level">Workflow</span>
+                        <span class="skill-name">
+                            AI Tools
+                        </span>
+                        <span class="skill-level">
+                            Workflow
+                        </span>
                     </div>
 
                 </div>
             </div>
         </section>
+
+        <!-- ABOUT -->
 
         <section class="about" id="about">
             <div class="container about-grid reveal">
 
                 <h2 class="about-heading">
-                    About<br>Me
+                    About<br>Valeria
                 </h2>
 
                 <div class="about-copy">
+
                     <p>
-                        I'm Vladyslav, a beginner Frontend Developer focused on
-                        building modern, responsive and user-friendly websites.
+                        I'm Valeria Maha, a Frontend Web Developer
+                        focused on creating modern, responsive and
+                        user-friendly websites.
                     </p>
 
                     <p>
-                        I work with HTML, CSS and JavaScript and use AI tools to
-                        improve ideas, content and development speed.
+                        I work with HTML, CSS and JavaScript and use
+                        modern development and AI tools to create
+                        clean, attractive and functional digital
+                        experiences.
                     </p>
 
                     <p>
-                        My goal is to provide clean design, clear communication
-                        and a website that works smoothly on computers and phones.
+                        My goal is to understand each client's idea,
+                        communicate clearly and deliver a website
+                        that works smoothly on computers, tablets
+                        and phones.
                     </p>
+
                 </div>
 
             </div>
         </section>
+
+        <!-- CONTACT -->
 
         <section class="contact" id="contact">
             <div class="container reveal">
@@ -830,13 +1265,17 @@
                 <div class="contact-bottom">
 
                     <p class="contact-copy">
-                        Contact me on Telegram to discuss your landing page,
-                        portfolio or business website.
+                        Contact Valeria to discuss your landing page,
+                        portfolio website, business website or website
+                        redesign.
                     </p>
 
-                    <a href="https://t.me/Vordy4567"
-                       target="_blank"
-                       class="pill-button pill-light">
+                    <a
+                        href="https://t.me/VALERIA_USERNAME"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="pill-button pill-light"
+                    >
                         Message on Telegram
                     </a>
 
@@ -847,12 +1286,14 @@
 
     </main>
 
+    <!-- FOOTER -->
+
     <footer>
         <div class="container footer-inner">
 
             <div class="footer-column">
-                <p>Vladyslav Maha</p>
-                <p>Frontend Developer</p>
+                <p>Valeria Maha</p>
+                <p>Frontend Web Developer</p>
             </div>
 
             <div class="footer-column">
@@ -861,32 +1302,83 @@
             </div>
 
             <div class="footer-column">
-                <p>© 2026 Vladyslav</p>
-                <p>Built with HTML, CSS and JavaScript</p>
+                <p>© 2026 Valeria Maha</p>
+                <p>HTML, CSS and JavaScript</p>
             </div>
 
         </div>
     </footer>
 
     <script>
-        const revealElements = document.querySelectorAll(".reveal");
+        const revealElements =
+            document.querySelectorAll(".reveal");
 
-        const revealObserver = new IntersectionObserver(
-            function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
-                    }
-                });
-            },
-            {
-                threshold: 0.12
-            }
-        );
+        const revealObserver =
+            new IntersectionObserver(
+                function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add(
+                                "visible"
+                            );
+
+                            revealObserver.unobserve(
+                                entry.target
+                            );
+                        }
+                    });
+                },
+                {
+                    threshold: 0.12
+                }
+            );
 
         revealElements.forEach(function (element) {
             revealObserver.observe(element);
         });
+
+        const menuButton =
+            document.getElementById("menuButton");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+        menuButton.addEventListener(
+            "click",
+            function () {
+                navLinks.classList.toggle("active");
+                document.body.classList.toggle(
+                    "menu-open"
+                );
+
+                if (
+                    navLinks.classList.contains("active")
+                ) {
+                    menuButton.textContent = "Close";
+                } else {
+                    menuButton.textContent = "Menu";
+                }
+            }
+        );
+
+        document
+            .querySelectorAll(".nav-links a")
+            .forEach(function (link) {
+                link.addEventListener(
+                    "click",
+                    function () {
+                        navLinks.classList.remove(
+                            "active"
+                        );
+
+                        document.body.classList.remove(
+                            "menu-open"
+                        );
+
+                        menuButton.textContent = "Menu";
+                    }
+                );
+            });
     </script>
 
 </body>
